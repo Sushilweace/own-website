@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sushil Kumar — Senior Full Stack Developer & GenAI Engineer</title>
+  <meta name="description" content="Portfolio of Sushil Kumar, Senior Full Stack Developer specializing in GenAI, RAG Applications, Node.js, NestJS Microservices, and Cloud Architecture.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              850: '#151f32',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            teal: {
+              300: '#5eead4',
+              400: '#2dd4bf',
+              950: '#042f2e',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=2.8">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-900 leading-relaxed text-slate-400 selection:bg-teal-300 selection:text-teal-900 antialiased relative min-h-screen">
+
+  <!-- Interactive Spotlight Radial Glow -->
+  <div id="spotlight" class="pointer-events-none fixed inset-0 z-30 transition duration-300 lg:absolute"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-2 opacity-0 pointer-events-none transition-all duration-300 bg-teal-400 text-slate-950 px-4 py-2.5 rounded-lg shadow-xl font-medium text-sm flex items-center gap-2">
+    <span>Copied to clipboard!</span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOP FIXED HEADER (Instant Jump Navigation)  -->
+  <!-- ========================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+    <div class="mx-auto max-w-screen-xl px-3 sm:px-6 lg:px-12 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Brand Logo / Name -->
+      <a href="#about" class="flex items-center gap-2 group shrink-0" aria-label="Sushil Kumar Homepage">
+        <span class="w-8 h-8 rounded-lg bg-teal-400/10 border border-teal-400/30 text-teal-300 font-mono text-xs font-bold flex items-center justify-center group-hover:bg-teal-400/20 group-hover:border-teal-400/50 transition shadow-sm">SK</span>
+        <div class="flex flex-col">
+          <span class="text-sm font-bold tracking-tight text-slate-100 group-hover:text-teal-300 transition leading-tight hidden xs:inline sm:inline">Sushil Kumar</span>
+          <span class="text-[10px] font-mono text-teal-300/80 leading-none hidden md:block">Full Stack &amp; GenAI</span>
+        </div>
+      </a>
+
+      <!-- Direct Jump Navigation Links with Mobile Smooth Touch Scroll -->
+      <div class="nav-scroll-wrapper min-w-0 flex-1 flex justify-end">
+        <nav id="top-nav-bar" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1 px-1 text-[11px] sm:text-xs font-medium touch-pan-x" aria-label="Top Direct Navigation">
+          <a href="#banners" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">Banners</a>
+          <a href="#about" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">About</a>
+          <a href="#experience" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">Experience</a>
+          <a href="#projects" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">Projects</a>
+          <a href="#architecture" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">Architecture</a>
+          <a href="#skills" class="top-nav-link min-h-[34px] px-2.5 py-1.5 rounded-md text-slate-400 hover:text-teal-300 hover:bg-slate-800/60 transition whitespace-nowrap shrink-0 flex items-center">Skills</a>
+          
+          <!-- Action Options -->
+          <button class="open-resume-btn min-h-[34px] px-2.5 py-1.5 rounded-md text-teal-300 border border-teal-400/30 hover:bg-teal-400/10 transition whitespace-nowrap font-mono text-[10px] sm:text-[11px] shrink-0 inline-flex items-center gap-1">
+            <span>Résumé</span>
+          </button>
+          <button class="open-game-btn min-h-[34px] px-2.5 py-1.5 rounded-md text-amber-300 border border-amber-400/40 bg-amber-950/30 hover:bg-amber-400/20 transition whitespace-nowrap font-mono text-[10px] sm:text-[11px] shrink-0 flex items-center gap-1">
+            <span>🎮 Game</span>
+          </button>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- TECHNICAL BANNER CAROUSEL (Hero Showcase)   -->
+  <!-- ========================================== -->
+  <section id="banners" class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-12 pt-24 pb-4 scroll-mt-20">
+    
+    <!-- Carousel Container with Side Prev/Next Buttons -->
+    <div id="banner-carousel" class="carousel-container relative rounded-2xl border border-slate-800 bg-slate-950/70 p-2 sm:p-3 shadow-2xl backdrop-blur-md overflow-hidden">
+      
+      <!-- Banner Side Navigation: Prev (<) and Next (>) Icons -->
+      <button id="carousel-prev" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/85 border border-slate-700/80 text-slate-200 hover:text-teal-300 hover:bg-slate-900 hover:border-teal-400/60 hover:scale-105 active:scale-95 flex items-center justify-center transition-all shadow-2xl backdrop-blur-md group" aria-label="Previous Banner">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button id="carousel-next" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/85 border border-slate-700/80 text-slate-200 hover:text-teal-300 hover:bg-slate-900 hover:border-teal-400/60 hover:scale-105 active:scale-95 flex items-center justify-center transition-all shadow-2xl backdrop-blur-md group" aria-label="Next Banner">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- SLIDE 1: ABOUT (Direct Link to #about) -->
+      <div class="carousel-slide active" data-index="0">
+        <a href="#about" class="block w-full overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-teal-400/60 hover:shadow-teal-500/10 group cursor-pointer" title="Click to explore About Sushil Kumar">
+          <img src="assets/images/banner_1.png" alt="Section 01: About Sushil Kumar - Full Stack & Distributed Systems" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="eager" />
+        </a>
+      </div>
+
+      <!-- SLIDE 2: EXPERIENCE (Direct Link to #experience) -->
+      <div class="carousel-slide" data-index="1">
+        <a href="#experience" class="block w-full overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-cyan-400/60 hover:shadow-cyan-500/10 group cursor-pointer" title="Click to explore Work Experience & Impact">
+          <img src="assets/images/banner_2.png" alt="Section 02: Work Experience & Impact - Microservice Topology & CI/CD" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </a>
+      </div>
+
+      <!-- SLIDE 3: PROJECTS (Direct Link to #projects) -->
+      <div class="carousel-slide" data-index="2">
+        <a href="#projects" class="block w-full overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-blue-400/60 hover:shadow-blue-500/10 group cursor-pointer" title="Click to browse Featured Engineering Projects">
+          <img src="assets/images/banner_3.png" alt="Section 03: Featured Engineering Builds - Falcon VPN, RAG & WeAce" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </a>
+      </div>
+
+      <!-- SLIDE 4: ARCHITECTURE (Direct Open Architecture Modal) -->
+      <div class="carousel-slide" data-index="3">
+        <button class="open-arch-btn block w-full text-left overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-emerald-400/60 hover:shadow-emerald-500/10 group cursor-pointer" data-tab-target="tab-topology" title="Click to open System Architecture Deep-Dive">
+          <img src="assets/images/banner_4.png" alt="Section 04: System Architecture Deep-Dives - TCP Gateway & Interval Theorem" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </button>
+      </div>
+
+      <!-- SLIDE 5: SKILLS (Direct Link to #skills) -->
+      <div class="carousel-slide" data-index="4">
+        <a href="#skills" class="block w-full overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-violet-400/60 hover:shadow-violet-500/10 group cursor-pointer" title="Click to inspect Skills & Toolkit Matrix">
+          <img src="assets/images/banner_5.png" alt="Section 05: Technical Skills & Toolkit - Node, NestJS, Python, AWS, Docker" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </a>
+      </div>
+
+      <!-- SLIDE 6: RESUME (Direct Open Resume Modal) -->
+      <div class="carousel-slide" data-index="5">
+        <button class="open-resume-btn block w-full text-left overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-rose-400/60 hover:shadow-rose-500/10 group cursor-pointer" title="Click to view Interactive Résumé">
+          <img src="assets/images/banner_6.png" alt="Section 06: Professional Credentials & CV - MCA AKTU 72% & Experience" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </button>
+      </div>
+
+      <!-- SLIDE 7: GAMES (Direct Open Playable Game Modal) -->
+      <div class="carousel-slide" data-index="6">
+        <button class="open-game-btn block w-full text-left overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 shadow-2xl transition duration-300 hover:border-amber-400/60 hover:shadow-amber-500/10 group cursor-pointer" title="Click to Play BlockBlast 2D Live in Browser">
+          <img src="assets/images/banner_7.png" alt="Section 07: Interactive 2D Arcade Engine - BlockBlast HTML5 Canvas & Web Audio" class="w-full h-auto block rounded-xl transition duration-500 group-hover:scale-[1.008]" loading="lazy" />
+        </button>
+      </div>
+
+      <!-- Carousel Pagination Dots (7 Dots) -->
+      <div class="flex justify-center items-center gap-2 pt-3 relative z-10">
+        <button class="carousel-dot h-2 w-7 rounded-full active" data-index="0" aria-label="Slide 1: About"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="1" aria-label="Slide 2: Experience"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="2" aria-label="Slide 3: Projects"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="3" aria-label="Slide 4: Architecture"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="4" aria-label="Slide 5: Skills"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="5" aria-label="Slide 6: Resume"></button>
+        <button class="carousel-dot h-2 w-2 rounded-full bg-slate-700 hover:bg-slate-500" data-index="6" aria-label="Slide 7: Games"></button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="mx-auto min-h-screen max-w-screen-xl px-6 pt-4 pb-12 md:px-12 md:pt-6 md:pb-20 lg:px-24 lg:pt-8 lg:pb-0">
+    <div class="lg:flex lg:justify-between lg:gap-8">
+      
+      <!-- ========================================== -->
+      <!-- LEFT COLUMN: Sticky Header, Nav & Socials  -->
+      <!-- ========================================== -->
+      <header class="lg:sticky lg:top-16 lg:flex lg:max-h-[calc(100vh-4rem)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-12 lg:overflow-y-auto no-scrollbar">
+        <div>
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-teal-500/20 bg-teal-950/40 text-xs font-mono text-teal-300">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            Available Immediately · Open to Roles
+          </div>
+
+          <!-- Name & Title -->
+          <h1 class="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
+            <a href="#">Sushil Kumar</a>
+          </h1>
+          <h2 class="mt-3 text-lg font-medium tracking-tight text-teal-300 sm:text-xl">
+            Senior Full Stack Developer &amp; GenAI Engineer
+          </h2>
+          <p class="mt-4 max-w-sm leading-normal text-slate-400 text-sm">
+            I engineer high-throughput distributed microservices, robust B2B platforms, and intelligent RAG-driven AI systems. 7+ years of building scalable production backends.
+          </p>
+
+          <!-- Desktop Navigation with signature indicator line -->
+          <nav class="nav hidden lg:block" aria-label="In-page jump links">
+            <ul class="mt-14 w-max space-y-4">
+              <li>
+                <a class="nav-link group flex items-center py-1" href="#banners">
+                  <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Banners</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link group flex items-center py-1 active" href="#about">
+                  <span class="nav-indicator mr-4 h-px w-16 bg-slate-200 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-200 group-hover:text-slate-200">About</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link group flex items-center py-1" href="#experience">
+                  <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Experience</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link group flex items-center py-1" href="#projects">
+                  <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Featured Projects</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link group flex items-center py-1" href="#architecture">
+                  <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">System Architecture</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-link group flex items-center py-1" href="#skills">
+                  <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Skills &amp; Toolkit</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Social Icons & Quick Action -->
+        <div class="mt-8 flex flex-col gap-4">
+          <div class="flex items-center gap-4 text-slate-400">
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/sushil-kumar-96b903195" target="_blank" rel="noreferrer" class="p-2 transition hover:text-teal-300" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <!-- Email -->
+            <button data-copy="sushilsrivastav012@gmail.com" class="p-2 transition hover:text-teal-300 relative group" title="Click to copy email" aria-label="Copy Email">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </button>
+            <!-- Phone -->
+            <button data-copy="+918317086640" class="p-2 transition hover:text-teal-300" title="Click to copy phone (+91-8317086640)" aria-label="Copy Phone">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </button>
+            <!-- GitHub -->
+            <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="p-2 transition hover:text-teal-300" title="GitHub Profile" aria-label="GitHub Profile">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
+            <button class="open-resume-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-md border border-teal-400/40 text-teal-300 hover:bg-teal-400/10 transition shadow-sm">
+              <span>View Full Résumé</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="open-arch-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-md border border-slate-700 bg-slate-800/60 text-slate-300 hover:border-slate-500 transition shadow-sm">
+              <span>System Design Deep Dive</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- RIGHT COLUMN: Scrolling Content Area       -->
+      <!-- ========================================== -->
+      <main class="pt-8 lg:w-1/2 lg:py-16">
+        
+        <!-- ---------------------------------------- -->
+        <!-- SECTION 1: ABOUT                         -->
+        <!-- ---------------------------------------- -->
+        <section id="about" class="mb-16 scroll-mt-24 md:mb-24 lg:mb-36 lg:scroll-mt-28" aria-label="About me">
+          <div class="mb-4 w-full lg:sr-only">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-teal-300">About</h2>
+          </div>
+          <div class="space-y-4 text-slate-400 leading-relaxed">
+            <p>
+              I am a <span class="text-slate-200 font-medium">Senior Full Stack Developer</span> with over <span class="text-slate-200 font-medium">7+ years of experience</span> architecting enterprise B2B SaaS applications, zero-trust microservice networks, and high-concurrency APIs. My core expertise sits at the intersection of robust backend engineering (<span class="text-slate-200 font-medium">Node.js, NestJS, TypeScript, AWS, Docker</span>) and cutting-edge <span class="text-slate-200 font-medium">Generative AI applications</span>.
+            </p>
+            <p>
+              At <span class="text-teal-300 font-medium">WeAce</span>, I engineered the monorepo distributed microservices ecosystem that powers continuous learning, corporate mentorship, and upskilling for global enterprise clients. I architected our <span class="text-slate-200 font-medium">zero-public-attack-surface TCP mesh</span>, formulated a real-time calendar synchronization engine using the mathematical <span class="text-slate-200 font-medium">Interval Overlap Theorem</span> to eliminate cross-timezone double-bookings, and automated Microsoft Teams attendance tracking via event-driven webhooks with exponential backoffs.
+            </p>
+            <p>
+              Today, I am deeply focused on the frontier of AI application development. I have built production-grade <span class="text-slate-200 font-medium">Retrieval-Augmented Generation (RAG)</span> engines using document chunking, semantic vector embeddings, and similarity search, as well as an <span class="text-slate-200 font-medium">AI Mock Interview and scoring platform</span>. In my daily workflow, I leverage <span class="text-slate-200 font-medium">Cursor AI</span> to rapidly prototype, refactor, and ship test-backed features with high velocity.
+            </p>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------- -->
+        <!-- SECTION 2: EXPERIENCE                    -->
+        <!-- ---------------------------------------- -->
+        <section id="experience" class="mb-16 scroll-mt-24 md:mb-24 lg:mb-36 lg:scroll-mt-28" aria-label="Work experience">
+          <div class="mb-4 w-full lg:sr-only">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-teal-300">Experience</h2>
+          </div>
+
+          <ol class="group/list space-y-12">
+            
+            <!-- EXPERIENCE CARD 1: WEACE -->
+            <li class="mb-12">
+              <div class="group-card relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <header class="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2" aria-label="2022 to Present">
+                  09/2022 — Present
+                </header>
+                <div class="z-10 sm:col-span-6">
+                  <h3 class="font-medium leading-snug text-slate-200">
+                    <div>
+                      <a class="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link text-base" href="https://weace.in" target="_blank" rel="noreferrer">
+                        <span>Backend Developer · <span class="inline-block">WeAce<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none ml-1 translate-y-px" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span></span>
+                      </a>
+                    </div>
+                    <div class="text-xs font-mono text-teal-300/90 mt-0.5">Enterprise Mentorship &amp; Talent Acceleration B2B SaaS</div>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    Architected and scaled a NestJS microservices monorepo serving corporate enterprises. Migrated core modules from a Laravel monolith to decoupled internal TCP microservices, reducing API response times and increasing throughput.
+                  </p>
+                  <ul class="mt-2 text-xs leading-normal text-slate-400 list-disc list-outside pl-4 space-y-1.5">
+                    <li><strong class="text-slate-300">Zero Attack Surface:</strong> Engineered a single public HTTP API Gateway delegating to 7 isolated internal TCP microservices over a private network.</li>
+                    <li><strong class="text-slate-300">Bi-directional Calendar Sync:</strong> Built real-time 2-way sync with Google Calendar &amp; Microsoft Graph, resolving DST shifts via canonical IANA lookup and using the Interval Overlap Theorem.</li>
+                    <li><strong class="text-slate-300">Automated Teams Attendance:</strong> Created webhook listener for Microsoft Graph meeting events with a 15-step graduated backoff retry worker and idempotent report upserting.</li>
+                    <li><strong class="text-slate-300">AI-Powered IDP Reports:</strong> Built Individual Development Plan engine extended with Anthropic Claude and Headless Chrome (Puppeteer) for custom PDF generation in AWS S3.</li>
+                    <li><strong class="text-slate-300">Security &amp; Multi-tenancy:</strong> Managed 11 standardized RBAC personas, atomic permission slugs, AWS Cognito authentication, and corporate white-labeling.</li>
+                  </ul>
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">NestJS</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">TypeScript</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">Node.js</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">TCP Microservices</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">AWS (Cognito, S3, EC2)</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">MySQL 8 &amp; MongoDB</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">Docker</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">Microsoft Graph</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">Cursor AI</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <!-- EXPERIENCE CARD 2: PRIMEITZEN -->
+            <li class="mb-12">
+              <div class="group-card relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <header class="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2" aria-label="July 2019 to September 2022">
+                  07/2019 — 09/2022
+                </header>
+                <div class="z-10 sm:col-span-6">
+                  <h3 class="font-medium leading-snug text-slate-200">
+                    <div>
+                      <span class="inline-flex items-baseline font-medium leading-tight text-slate-200 text-base">
+                        <span>PHP Full-Stack Developer · PrimeITZen Software Solutions</span>
+                      </span>
+                    </div>
+                    <div class="text-xs font-mono text-slate-400 mt-0.5">Enterprise Web Applications &amp; Database Architecture</div>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    Engineered business-critical web applications, relational schemas, and APIs for healthcare and educational platforms using Laravel, CodeIgniter, and Microsoft SQL Server.
+                  </p>
+                  <ul class="mt-2 text-xs leading-normal text-slate-400 list-disc list-outside pl-4 space-y-1.5">
+                    <li>Designed complex relational schemas, stored procedures, and ACID transactions handling high-frequency mutations.</li>
+                    <li>Developed secure RESTful API layers to sync data with companion Android mobile applications in real-time.</li>
+                    <li>Engineered interactive front-ends with strict server-side validation, role-based workflows, and AJAX-driven UI components.</li>
+                  </ul>
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">Laravel</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">CodeIgniter</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">PHP</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">MS SQL Server</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">MySQL</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">RESTful APIs</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">jQuery / AJAX</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+          </ol>
+
+          <!-- Résumé Link Button -->
+          <div class="mt-8">
+            <button class="open-resume-btn inline-flex items-center font-semibold leading-tight text-slate-200 group hover:text-teal-300 text-sm">
+              <span class="border-b border-transparent pb-px transition group-hover:border-teal-300">View Full Résumé &amp; Experience History</span>
+              <svg class="ml-1 inline-block h-4 w-4 shrink-0 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------- -->
+        <!-- SECTION 3: FEATURED PROJECTS             -->
+        <!-- ---------------------------------------- -->
+        <section id="projects" class="mb-16 scroll-mt-24 md:mb-24 lg:mb-36 lg:scroll-mt-28" aria-label="Selected projects">
+          <div class="mb-4 w-full lg:sr-only">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-teal-300">Featured Projects</h2>
+          </div>
+
+          <ul class="group/list space-y-12">
+            
+            <!-- PROJECT: FALCON VPN -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <button class="open-arch-btn text-left inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base" data-tab-target="tab-vpn">
+                      <span>Falcon VPN — Zero-Trace Multi-Hop Mesh System (v2.5)<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </button>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    An enterprise-grade, zero-leak multi-hop VPN network featuring a 3-hop legal jurisdiction cascade (Guard &rarr; Mixer &rarr; Exit) spanning 23 nodes across 18 countries (Hetzner, Europe, APAC, Americas). Engineered with sub-50ms atomic IP rotation without dropping active TCP/WebSocket sessions.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Highlights: Low-level Windows Filtering Platform (WFP) kernel kill switch, wstunnel TLS 1.3 / Port 443 DPI obfuscation with camouflaged SNI, native Android client (<span class="font-mono text-teal-300">Falcon-VPN-v2.5.apk</span>), and multi-device Scrypt + Razorpay subscription billing.
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">WireGuard</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">wstunnel (TLS 1.3)</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">WFP Kernel API</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Node.js &amp; TypeScript</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Android (APK)</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Docker Mesh</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Razorpay</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                    <button class="open-arch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-teal-400/10 border border-teal-500/30 text-xs font-mono font-medium text-teal-300 hover:bg-teal-400/20 transition" data-tab-target="tab-vpn">
+                      <span>Inspect 3-Hop Specs</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30">
+                    <span class="text-xs font-mono font-semibold text-teal-300">Falcon VPN</span>
+                    <span class="text-[10px] text-slate-400">23 Global Nodes</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- PROJECT: BLOCKBLAST 2D & ARCADE GAME SUITE -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <h3>
+                      <button class="open-game-btn text-left inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base">
+                        <span>BlockBlast 2D &amp; Arcade Game Suite<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                      </button>
+                    </h3>
+                    <button class="open-game-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold rounded bg-teal-400/15 border border-teal-400/40 text-teal-300 hover:bg-teal-400/25 transition w-fit shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                      <span>Play Live in Browser</span>
+                    </button>
+                  </div>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    A fast, physics-driven 2D puzzle arcade game engine built from scratch using HTML5 Canvas, Web Audio API sound synthesis, and particle explosion physics. Features an 8x8 matrix solver with line-clearing streak multipliers, 2048 Drop merge mechanics, and classic block puzzles.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Built with procedural block-trio algorithms ensuring solvable grid states, touch/mouse drag-and-drop, and packaged for mobile release using Capacitor Android with haptic feedback.
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">HTML5 Canvas API</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">JavaScript (ES6+)</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Game Loop Physics</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Web Audio API</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Capacitor Android</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Particle Systems</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                    <button class="open-game-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-400/10 border border-amber-500/30 text-xs font-mono font-medium text-amber-300 hover:bg-amber-400/20 transition">
+                      <span>🎮 Play Live Game</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30 cursor-pointer open-game-btn">
+                    <span class="text-xs font-mono font-semibold text-teal-300">2D Canvas Game</span>
+                    <span class="text-[10px] text-teal-400 font-mono">▶ Click to Play</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            
+            <!-- PROJECT 1: RAG APPLICATION -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <span class="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base">
+                      <span>Chat with Your Own Document (RAG Engine)<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </span>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    A high-performance Python Retrieval-Augmented Generation application. Users upload multi-page technical documents and query them in natural language, receiving sub-second, hallucination-free answers grounded in the document context.
+                  </p>
+                  <p class="mt-1 text-xs text-slate-400">
+                    Features: Recursive document chunking, high-dimensional vector embeddings, vector similarity search, and prompt synthesis with LLMs.
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Python</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">RAG Pipeline</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Vector Search</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Embeddings</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">LLM APIs</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30">
+                    <span class="text-xs font-mono font-semibold text-teal-300">GenAI / RAG</span>
+                    <span class="text-[10px] text-slate-400">Personal Project</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- PROJECT 2: AI MOCK INTERVIEW PLATFORM -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <span class="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base">
+                      <span>AI Mock Interview &amp; Learning Platform<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </span>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    An AI career preparation system that parses uploaded resumes, extracts target skills, dynamically generates 30 tailored technical questions per skill, evaluates candidate answers in real time, and provides personalized topic recommendations.
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">GenAI</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Resume Parser</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">AI Scoring Engine</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Node.js</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">MongoDB</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30">
+                    <span class="text-xs font-mono font-semibold text-teal-300">AI Interview</span>
+                    <span class="text-[10px] text-slate-400">Assessment System</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- PROJECT 3: WEACE DISTRIBUTED CALENDAR CONFLICT ENGINE -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <button class="open-arch-btn text-left inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base" data-tab-target="tab-calendar">
+                      <span>Global Timezone &amp; Calendar Slot Conflict Engine<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </button>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    A mission-critical 5-stage availability pipeline handling cross-continental 1:1 and cohort session bookings. Overcame the MySQL DATETIME wall-clock ambiguity and Daylight Saving Time (DST) shifts using canonical IANA timezone resolution and the mathematical Interval Overlap Theorem.
+                  </p>
+                  <p class="mt-1 text-xs text-teal-300/80 font-mono">
+                    Formula: (eStartUTC &lt; slotEndUTC) &amp;&amp; (eEndUTC &gt; slotStartUTC)
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Algorithm Design</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Google Calendar API</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Microsoft Graph</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Concurrency</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">TypeScript</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                    <button class="open-arch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-teal-400/10 border border-teal-500/30 text-xs font-mono font-medium text-teal-300 hover:bg-teal-400/20 transition" data-tab-target="tab-calendar">
+                      <span>View Interval Theorem</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30">
+                    <span class="text-xs font-mono font-semibold text-teal-300">Core Algorithm</span>
+                    <span class="text-[10px] text-slate-400">WeAce Platform</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- PROJECT 4: WEACE MONOREPO MICROSERVICES ARCHITECTURE -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <button class="open-arch-btn text-left inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 group/link text-base" data-tab-target="tab-topology">
+                      <span>WeAce Enterprise Microservices Mesh (Zero-Attack Surface)<svg class="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+                    </button>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    Engineered an 8-microservice monorepo with strict architectural contracts: 1 public HTTP Gateway (Express/Swagger on port 3000) and 7 headless internal TCP services (ports 3001–3008) shielded from the public internet. Polyglot persistence pairing MySQL 8 (ACID) and MongoDB 6 (schemaless profiles).
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">NestJS</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">TCP Microservices</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">AWS Cognito</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Docker</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">TypeORM &amp; Mongoose</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                    <button class="open-arch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-teal-400/10 border border-teal-500/30 text-xs font-mono font-medium text-teal-300 hover:bg-teal-400/20 transition" data-tab-target="tab-topology">
+                      <span>View Topology</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center group-hover:border-teal-400/30">
+                    <span class="text-xs font-mono font-semibold text-teal-300">Microservices</span>
+                    <span class="text-[10px] text-slate-400">8 Services Mesh</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- PROJECT 5: ALIBRARY.IN -->
+            <li class="mb-12">
+              <div class="group-card relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+                <div class="z-10 sm:order-2 sm:col-span-6">
+                  <h3>
+                    <span class="inline-flex items-baseline font-medium leading-tight text-slate-200 text-base">
+                      <span>alibrary.in — Ed-Tech Digital Publishing Platform</span>
+                    </span>
+                  </h3>
+                  <p class="mt-2 text-sm leading-normal text-slate-400">
+                    A role-based digital publishing platform built for publishers, schools, and students. Features digitized curricula, assignment management, student progress charts, and secure e-book monetization.
+                  </p>
+                  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Laravel</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">MySQL</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">REST APIs</li>
+                    <li class="rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">Linux</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a href="https://github.com/Sushilweace" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono font-medium text-slate-300 hover:text-teal-300 hover:border-teal-400/50 hover:bg-slate-800 transition">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                      <span>GitHub Repo</span>
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                    </a>
+                  </div>
+                </div>
+                <div class="z-10 sm:order-1 sm:col-span-2 mt-1">
+                  <div class="h-16 w-full rounded border border-slate-700/60 bg-slate-800/80 p-2 text-center flex flex-col justify-center items-center">
+                    <span class="text-xs font-mono font-semibold text-teal-300">Ed-Tech</span>
+                    <span class="text-[10px] text-slate-400">Commercial SaaS</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </section>
+
+        <!-- ---------------------------------------- -->
+        <!-- SECTION 4: SYSTEM ARCHITECTURE SPOTLIGHT -->
+        <!-- ---------------------------------------- -->
+        <section id="architecture" class="mb-16 scroll-mt-24 md:mb-24 lg:mb-36 lg:scroll-mt-28" aria-label="System Architecture Deep Dive">
+          <div class="mb-4 w-full lg:sr-only">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-teal-300">System Architecture</h2>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-850/50 p-6 shadow-xl backdrop-blur">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-800 gap-2">
+              <div>
+                <span class="text-xs font-mono font-semibold text-teal-300 uppercase tracking-wider">Architecture Case Study</span>
+                <h3 class="text-lg font-bold text-slate-200 mt-1">WeAce Distributed Microservices Platform</h3>
+              </div>
+              <span class="rounded bg-teal-400/10 px-2.5 py-1 text-[11px] font-mono text-teal-300 border border-teal-500/20 w-fit shrink-0">v2.0 Monorepo</span>
+            </div>
+
+            <p class="mt-4 text-sm text-slate-400 leading-normal">
+              A comprehensive view of the architectural contracts, zero-trust network topology, and calendar interval overlap mathematics engineered for high-concurrency enterprise coaching.
+            </p>
+
+            <!-- Quick Specs Grid -->
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 font-mono text-xs">
+              <div class="rounded bg-slate-900/80 p-2.5 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">TOPOLOGY</span>
+                <span class="text-slate-200 font-medium">8 Microservices</span>
+              </div>
+              <div class="rounded bg-slate-900/80 p-2.5 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">INTERNAL TRANSPORT</span>
+                <span class="text-teal-300 font-medium">TCP / ClientProxy</span>
+              </div>
+              <div class="rounded bg-slate-900/80 p-2.5 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">DATA PERSISTENCE</span>
+                <span class="text-slate-200 font-medium">MySQL + MongoDB</span>
+              </div>
+              <div class="rounded bg-slate-900/80 p-2.5 border border-slate-800">
+                <span class="text-slate-500 block text-[10px]">AUTH &amp; TOKENS</span>
+                <span class="text-teal-300 font-medium">Cognito + Silent Ref.</span>
+              </div>
+            </div>
+
+            <!-- Code Snippet Teaser: Interval Overlap Theorem -->
+            <div class="mt-4 rounded bg-slate-950 p-3.5 border border-slate-800/80">
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center text-[11px] font-mono text-slate-400 pb-2 border-b border-slate-800/80 gap-1">
+                <span class="truncate">interaction-sessions.service.ts — Interval Overlap Theorem</span>
+                <span class="text-teal-400 text-[10px] shrink-0 font-semibold">O(N) Fast Filter</span>
+              </div>
+              <pre class="mt-2 text-[11px] font-mono text-slate-300 overflow-x-auto"><code><span class="text-slate-500">// Strict interval overlap check against external Google/Outlook events</span>
+<span class="text-teal-400">const</span> isOverlapping = (
+  eStartUTC.isBefore(slotEndUTC) &amp;&amp;
+  eEndUTC.isAfter(slotStartUTC)
+);
+<span class="text-teal-400">if</span> (isOverlapping) {
+  <span class="text-slate-500">/* Conflict detected -> candidate slot blocked */</span>
+  <span class="text-teal-400">return</span> <span class="text-teal-300">true</span>;
+}</code></pre>
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <span class="text-xs text-slate-500">Includes 7-Stage Request Lifecycle, RBAC &amp; Teams Sync</span>
+              <button class="open-arch-btn inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200 transition shrink-0 whitespace-nowrap">
+                <span>Open Full Architecture Specs</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------- -->
+        <!-- SECTION 5: SKILLS & TOOLKIT              -->
+        <!-- ---------------------------------------- -->
+        <section id="skills" class="mb-16 scroll-mt-24 md:mb-24 lg:mb-36 lg:scroll-mt-28" aria-label="Skills and Toolkit">
+          <div class="mb-4 w-full lg:sr-only">
+            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-teal-300">Skills &amp; Toolkit</h2>
+          </div>
+
+          <div class="space-y-6">
+            
+            <!-- Skill Category: GenAI -->
+            <div>
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                GenAI &amp; LLM Engineering
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Retrieval-Augmented Generation (RAG)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Vector Embeddings &amp; Search</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Document Chunking</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Prompt Engineering</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">LLM APIs (Anthropic Claude, OpenAI)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Cursor AI (Daily AI-Assisted Dev)</span>
+              </div>
+            </div>
+
+            <!-- Skill Category: Backend & Microservices -->
+            <div>
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                Backend &amp; Distributed Systems
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Node.js</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">NestJS</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">TypeScript</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Express.js</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Laravel / PHP</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">TCP Microservices</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">RESTful APIs</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Multi-Tenant Architecture</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">ACID Transactions &amp; Optimistic Locking</span>
+              </div>
+            </div>
+
+            <!-- Skill Category: Cloud & DevOps -->
+            <div>
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                Cloud, DevOps &amp; Databases
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Amazon Web Services (AWS)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">AWS Cognito (Auth/OAuth2)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">AWS S3 &amp; EC2</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Docker</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Jenkins CI/CD</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">MySQL 8 / TypeORM</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">MongoDB / Mongoose</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Microsoft SQL Server</span>
+              </div>
+            </div>
+
+            <!-- Skill Category: Networking & Game Systems -->
+            <div>
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                Networking, VPN &amp; Creative Engineering
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">WireGuard Protocol</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">wstunnel (TLS 1.3 / Port 443 DPI Camouflage)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Windows Filtering Platform (WFP Kernel Kill Switch)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Multi-Hop VPN Routing &amp; Sub-50ms Rotation</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">HTML5 Canvas API</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">2D Game Loop &amp; Particle Physics</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Web Audio API Synthesizer</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Capacitor Mobile (Android APK)</span>
+              </div>
+            </div>
+
+            <!-- Skill Category: Integrations & Protocols -->
+            <div>
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 mb-3 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                Integrations &amp; Security
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Microsoft Graph API (Teams &amp; Outlook)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Google Calendar API (2-Way Sync)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Razorpay (HMAC-SHA256 Verification)</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">JWT &amp; Silent Token Refresh</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">11 RBAC Personas</span>
+                <span class="rounded bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 border border-slate-700/60">Sentry Distributed Tracing</span>
+              </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="pt-4 border-t border-slate-800">
+              <h3 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300 mb-3">Education</h3>
+              <div class="space-y-3.5 text-sm">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                  <div>
+                    <span class="font-medium text-slate-200">Master of Computer Applications (MCA)</span>
+                    <div class="text-xs text-slate-400">LDC Institute of Technical Studies (AKTU)</div>
+                  </div>
+                  <span class="text-xs font-mono text-teal-300 shrink-0">2019 · 72% Honors</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                  <div>
+                    <span class="font-medium text-slate-200">Bachelor of Arts (BA)</span>
+                    <div class="text-xs text-slate-400">CSJM University, Kanpur</div>
+                  </div>
+                  <span class="text-xs font-mono text-slate-400 shrink-0">2015</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ---------------------------------------- -->
+        <!-- FOOTER: Credits & Colophon               -->
+        <!-- ---------------------------------------- -->
+        <footer class="max-w-md pb-16 text-xs text-slate-500 sm:pb-0">
+          <p>
+            Designed &amp; engineered by <span class="text-slate-300 font-medium">Sushil Kumar</span>. Built with modern web standards, semantic HTML5, and Tailwind CSS. Focused on clean architecture, high performance, and accessibility.
+          </p>
+          <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 text-xs font-mono text-slate-400">
+            <span>Sushil Kumar &copy; 2026</span>
+            <span class="hidden sm:inline">&middot;</span>
+            <a href="mailto:sushilsrivastav012@gmail.com" class="hover:text-teal-300 transition">sushilsrivastav012@gmail.com</a>
+          </div>
+        </footer>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: SYSTEM ARCHITECTURE DEEP DIVE     -->
+  <!-- ========================================== -->
+  <div id="arch-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md hidden" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+    <div class="modal-content relative flex max-h-[90vh] w-full max-w-4xl flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="shrink-0 flex items-center justify-between border-b border-slate-800 px-4 sm:px-6 py-3 sm:py-4">
+        <div>
+          <span id="arch-modal-subtitle" class="text-xs font-mono text-teal-300">WEACE MICROSERVICES PLATFORM // V2.0 MONOREPO</span>
+          <h2 id="arch-modal-title" class="text-base sm:text-lg font-bold text-slate-100 transition-all duration-200">WeAce Monorepo Microservices Platform</h2>
+        </div>
+        <button class="close-arch-btn rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition shrink-0" aria-label="Close modal">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="shrink-0 flex overflow-x-auto no-scrollbar gap-2 border-b border-slate-800 bg-slate-950/40 px-4 sm:px-6 pt-2 pb-0 text-xs font-mono whitespace-nowrap touch-pan-x">
+        <button class="arch-tab-btn border-b-2 border-teal-300 px-3 py-2 text-teal-300 bg-teal-950/30 rounded-t shrink-0" data-tab="tab-topology">1. WeAce Topology</button>
+        <button class="arch-tab-btn border-b-2 border-transparent px-3 py-2 text-slate-400 hover:text-slate-200 shrink-0" data-tab="tab-calendar">2. Calendar &amp; Overlap</button>
+        <button class="arch-tab-btn border-b-2 border-transparent px-3 py-2 text-slate-400 hover:text-slate-200 shrink-0" data-tab="tab-security">3. Auth &amp; RBAC</button>
+        <button class="arch-tab-btn border-b-2 border-transparent px-3 py-2 text-slate-400 hover:text-slate-200 shrink-0" data-tab="tab-resilience">4. System Resilience</button>
+        <button class="arch-tab-btn border-b-2 border-transparent px-3 py-2 text-slate-400 hover:text-slate-200 shrink-0" data-tab="tab-vpn">5. Falcon VPN Mesh</button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="overflow-y-auto p-6 text-sm text-slate-300 space-y-6">
+        
+        <!-- PANE 1: TOPOLOGY -->
+        <div id="tab-topology" class="arch-tab-pane space-y-4">
+          <h3 class="text-base font-semibold text-slate-100">1. Zero-Attack-Surface Microservices Contract</h3>
+          <p class="text-slate-400">
+            The platform is engineered as a NestJS monorepo with exactly <strong>one public HTTP API Gateway</strong>. All internal domain services are headless NestJS TCP microservices running on dedicated internal ports, unreachable from outside the private container network.
+          </p>
+
+          <!-- Service Map Table -->
+          <div class="overflow-x-auto rounded border border-slate-800">
+            <table class="w-full text-left font-mono text-xs">
+              <thead class="bg-slate-800/70 text-slate-400">
+                <tr>
+                  <th class="p-2.5">Service</th>
+                  <th class="p-2.5">Port</th>
+                  <th class="p-2.5">Transport</th>
+                  <th class="p-2.5">Datastore</th>
+                  <th class="p-2.5">Core Responsibility</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                <tr>
+                  <td class="p-2.5 text-teal-300 font-semibold">api-gateway</td>
+                  <td class="p-2.5 text-slate-400">3000</td>
+                  <td class="p-2.5 text-slate-400">HTTP (REST)</td>
+                  <td class="p-2.5 text-slate-500">Stateless</td>
+                  <td class="p-2.5 text-slate-400">Reverse proxy, JWT guard, input validation, Swagger</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">auth-service</td>
+                  <td class="p-2.5 text-slate-400">3001</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">AWS Cognito</td>
+                  <td class="p-2.5 text-slate-400">Sign-up, sign-in, MFA/OTP, token validation, SSO</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">user-service</td>
+                  <td class="p-2.5 text-slate-400">3002</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MongoDB</td>
+                  <td class="p-2.5 text-slate-400">User profiles, candidate resumes, dynamic RBAC</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">coaching-service</td>
+                  <td class="p-2.5 text-slate-400">3003</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MySQL 8.0</td>
+                  <td class="p-2.5 text-slate-400">Cohorts, matching, calendar bookings, Teams attendance</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">event-service</td>
+                  <td class="p-2.5 text-slate-400">3004</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MySQL 8.0</td>
+                  <td class="p-2.5 text-slate-400">Virtual summits, ticket tiers, live hackathon voting</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">notification-service</td>
+                  <td class="p-2.5 text-slate-400">3005</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MongoDB</td>
+                  <td class="p-2.5 text-slate-400">Handlebars email compilation, AWS SES, FCM push</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">training-service</td>
+                  <td class="p-2.5 text-slate-400">3006</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MySQL 8.0</td>
+                  <td class="p-2.5 text-slate-400">Courses, quizzes, question banks, verifiable certs</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">engagement-service</td>
+                  <td class="p-2.5 text-slate-400">3007</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MySQL 8.0</td>
+                  <td class="p-2.5 text-slate-400">Social feeds, discussion groups, DMs, employer reviews</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-slate-200">utility-service</td>
+                  <td class="p-2.5 text-slate-400">3008</td>
+                  <td class="p-2.5 text-slate-400">TCP</td>
+                  <td class="p-2.5 text-teal-300">MySQL 8.0</td>
+                  <td class="p-2.5 text-slate-400">Master lookup data, timezones, currencies, coupon validation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded bg-slate-950 p-4 border border-slate-800">
+            <h4 class="text-xs font-mono uppercase text-teal-300 mb-2">Polyglot Persistence Strategy</h4>
+            <ul class="text-xs space-y-1.5 text-slate-400 list-disc list-inside">
+              <li><strong class="text-slate-300">MySQL 8.0 (TypeORM):</strong> Structured business transactions, foreign keys, ACID compliance, and optimistic locking across cohorts, payments, and event tickets.</li>
+              <li><strong class="text-slate-300">MongoDB 6.0 (Mongoose):</strong> Schema-flexible candidate profiles (deeply nested skills, portfolio links, job history) and high-volume notification delivery logs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PANE 2: CALENDAR ALGORITHM -->
+        <div id="tab-calendar" class="arch-tab-pane space-y-4 hidden">
+          <h3 class="text-base font-semibold text-slate-100">2. Timezone &amp; Calendar Availability Pipeline</h3>
+          <p class="text-slate-400">
+            Solving the critical <strong>Wall-Clock vs UTC Ambiguity</strong> and Daylight Saving Time (DST) transitions across global mentors (e.g., coach in India, mentee in New York).
+          </p>
+
+          <div class="rounded bg-slate-950 p-4 border border-slate-800 font-mono text-xs">
+            <h4 class="text-teal-300 font-semibold mb-2">5-Stage Calendar Availability Pipeline</h4>
+            <ol class="space-y-2 text-slate-300 list-decimal list-inside">
+              <li><strong class="text-slate-200">Weekly Availability Windows:</strong> Coaches define working hours in their local timezone (e.g. Mon 09:00–13:00).</li>
+              <li><strong class="text-slate-200">Timezone Projection:</strong> Windows are converted to canonical UTC and projected onto the mentee's local timezone (handling cross-midnight shifts).</li>
+              <li><strong class="text-slate-200">Discrete Slot Slicing:</strong> Candidate slots generated in steps (30/45/60 mins).</li>
+              <li><strong class="text-slate-200">Buffer &amp; Notice Guard:</strong> Minimum lead time (2 hours) enforced; times before now + 2 hours pruned via modulo arithmetic.</li>
+              <li><strong class="text-slate-200">Multi-Layer Conflict Filtering:</strong> Evaluated against coach blockout dates and external Google/Outlook Calendar busy events using the Canonical Interval Overlap Theorem.</li>
+            </ol>
+          </div>
+
+          <div class="rounded bg-slate-950 p-4 border border-slate-800 font-mono text-xs">
+            <span class="text-slate-500">// Canonical Interval Overlap Theorem Implementation</span><br>
+            <span class="text-teal-300">Overlap &hArr; (eStartUTC &lt; slotEndUTC) &and; (eEndUTC &gt; slotStartUTC)</span><br><br>
+            <span class="text-slate-400">
+              if (eStartUTC.isBefore(slotEndUTC) &amp;&amp; eEndUTC.isAfter(slotStartUTC)) {<br>
+              &nbsp;&nbsp;return true; // Conflict detected -> slot excluded<br>
+              }
+            </span>
+          </div>
+        </div>
+
+        <!-- PANE 3: SECURITY & LIFECYCLE -->
+        <div id="tab-security" class="arch-tab-pane space-y-4 hidden">
+          <h3 class="text-base font-semibold text-slate-100">3. Security, RBAC &amp; Request Lifecycle</h3>
+          
+          <div class="rounded bg-slate-950 p-4 border border-slate-800">
+            <h4 class="text-xs font-mono uppercase text-teal-300 mb-2">Deterministic 7-Stage Request Lifecycle</h4>
+            <div class="space-y-1 font-mono text-xs text-slate-400">
+              <p><span class="text-teal-300 font-bold">1. WebhookFriendlyMiddleware</span> &rarr; Filters malicious agents, admits verified webhooks</p>
+              <p><span class="text-teal-300 font-bold">2. JwtAuthGuard</span> &rarr; Calls auth.verifyToken via TCP. Performs transparent silent token refresh if expired (30-day refresh token TTL)</p>
+              <p><span class="text-teal-300 font-bold">3. PermissionsGuard</span> &rarr; Evaluates atomic permission slugs (&lt;service&gt;.&lt;entity&gt;:&lt;action&gt;)</p>
+              <p><span class="text-teal-300 font-bold">4. ValidationPipe</span> &rarr; Enforces class-validator constraints and strips undeclared parameters</p>
+              <p><span class="text-teal-300 font-bold">5. Gateway Controller</span> &rarr; Maps HTTP payload to internal DTO</p>
+              <p><span class="text-teal-300 font-bold">6. TCP Microservice Dispatch</span> &rarr; Dispatches via ClientProxy (Transport.TCP)</p>
+              <p><span class="text-teal-300 font-bold">7. Response Interceptor</span> &rarr; Wraps output in standard JSON response envelope</p>
+            </div>
+          </div>
+
+          <div class="rounded bg-slate-950 p-4 border border-slate-800 text-xs">
+            <h4 class="text-xs font-mono uppercase text-teal-300 mb-2">11 Standardized RBAC Personas</h4>
+            <p class="text-slate-400 mb-2">Role boundaries cover Platform, Corporate Enterprise, and Individual users:</p>
+            <div class="grid grid-cols-2 gap-2 font-mono text-[11px] text-slate-300 sm:grid-cols-3">
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">1. WEACE_SUPER_ADMIN</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">2. WEACE_ADMIN</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">3. CORPORATE_SUPER_ADMIN</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">4. CORPORATE_ADMIN</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">5. USER / CANDIDATE</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">6. TRAINER</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">7. EMPLOYEE</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">8. COACH / MENTOR</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">9. MODERATOR</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">10. COACHEE / MENTEE</span>
+              <span class="rounded bg-slate-900 p-1.5 border border-slate-800">11. SUBCORPORATE_ADMIN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 4: RESILIENCE -->
+        <div id="tab-resilience" class="arch-tab-pane space-y-4 hidden">
+          <h3 class="text-base font-semibold text-slate-100">4. Production Edge Cases &amp; Self-Healing</h3>
+          
+          <div class="space-y-3 text-xs">
+            <div class="rounded bg-slate-950 p-3.5 border border-slate-800">
+              <span class="font-mono text-teal-300 font-semibold">Microsoft Teams Attendance &amp; Graduated Backoffs</span>
+              <p class="text-slate-400 mt-1">
+                Teams attendance reports are generated asynchronously by Microsoft Graph. Implemented a graduated delay schedule [2m, 3m, 5m, 5m, 10m] up to 15 attempts with globally unique reportId deduplication to guarantee idempotent attendance records.
+              </p>
+            </div>
+
+            <div class="rounded bg-slate-950 p-3.5 border border-slate-800">
+              <span class="font-mono text-teal-300 font-semibold">Rescheduling Self-Conflict Prevention</span>
+              <p class="text-slate-400 mt-1">
+                When a coach reschedules a session, the previous event on Google Calendar would previously block the new slot. Solved by passing <code>excludedEventIds</code> to ignore the session's own synced external calendar ID during availability projection.
+              </p>
+            </div>
+
+            <div class="rounded bg-slate-950 p-3.5 border border-slate-800">
+              <span class="font-mono text-teal-300 font-semibold">Payment HMAC-SHA256 Idempotency</span>
+              <p class="text-slate-400 mt-1">
+                Razorpay payment callbacks verify <code>HMAC-SHA256(order_id + '|' + payment_id, secret)</code>. An idempotent payment ledger prevents replay attacks and race conditions on course enrollments.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 5: FALCON VPN -->
+        <div id="tab-vpn" class="arch-tab-pane space-y-4 hidden">
+          <h3 class="text-base font-semibold text-slate-100">5. Falcon VPN — 3-Hop Multi-Jurisdiction Architecture</h3>
+          <p class="text-slate-400">
+            A zero-leak, high-adversary privacy system combining multi-hop cascading, sub-50ms atomic IP rotation without TCP session teardown, kernel-level WFP enforcement, and wstunnel TLS 1.3 DPI obfuscation.
+          </p>
+
+          <div class="rounded bg-slate-950 p-4 border border-slate-800 font-mono text-xs">
+            <h4 class="text-teal-300 font-semibold mb-2">3-Hop Jurisdictional Cascade</h4>
+            <div class="space-y-2 text-slate-300">
+              <p><span class="text-slate-500">[Client]</span> &rarr; TLS 1.3 Tunnel (Port 443 / Camouflaged SNI) &rarr; <span class="text-teal-300 font-bold">Node A (Entry/Guard)</span>: Switzerland, Iceland. Knows ONLY client IP.</p>
+              <p>&emsp;&emsp;&emsp;&emsp;&darr; Inner WireGuard Tunnel 1 (Jitter buffer &amp; length padding)</p>
+              <p>&emsp;&emsp;&emsp;&emsp;<span class="text-teal-300 font-bold">Node B (Relay/Mixer)</span>: Finland, Ireland, Panama. Breaks timing correlation.</p>
+              <p>&emsp;&emsp;&emsp;&emsp;&darr; Ephemeral WireGuard Tunnel 2 (Sub-50ms pointer rotation)</p>
+              <p>&emsp;&emsp;&emsp;&emsp;<span class="text-teal-300 font-bold">Node C (Dynamic Exit)</span>: Germany, Japan, US, Singapore. Egresses traffic via Unbound 127.0.0.1 DNS.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+            <div class="rounded bg-slate-950 p-3.5 border border-slate-800">
+              <span class="font-mono text-teal-300 font-semibold">Sub-50ms Atomic Rotation</span>
+              <p class="text-slate-400 mt-1">
+                Multiplexer pointer swap rotates public egress IP in &lt;50ms without disconnecting active video streams or downloads.
+              </p>
+            </div>
+            <div class="rounded bg-slate-950 p-3.5 border border-slate-800">
+              <span class="font-mono text-teal-300 font-semibold">Windows WFP Kernel Kill Switch</span>
+              <p class="text-slate-400 mt-1">
+                Hooks into <code>FWPM_LAYER_ALE_AUTH_CONNECT_V4/V6</code> to hardware-block all non-tunnel leaks at the OS kernel level.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="shrink-0 border-t border-slate-800 px-6 py-3.5 flex justify-end">
+        <button class="close-arch-btn rounded px-4 py-2 text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          Close Window
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: FULL RÉSUMÉ VIEWER                -->
+  <!-- ========================================== -->
+  <div id="resume-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-md hidden" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-content relative flex max-h-[92vh] w-full max-w-3xl flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl">
+      
+      <!-- Resume Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 px-4 sm:px-6 py-3 sm:py-4 gap-2">
+        <div class="flex items-center justify-between w-full sm:w-auto">
+          <div>
+            <h2 id="resume-modal-title" class="text-base sm:text-lg font-bold text-slate-100">SUSHIL KUMAR — Full Résumé</h2>
+            <p class="text-[11px] sm:text-xs text-teal-300 font-mono">Senior Full Stack Developer · GenAI &amp; Distributed Systems</p>
+          </div>
+          <button class="close-resume-btn sm:hidden rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition" aria-label="Close résumé">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 shrink-0">
+          <button onclick="window.print()" class="text-xs font-mono font-medium text-slate-300 hover:text-teal-300 border border-slate-700 rounded-lg px-3 py-1.5 bg-slate-800 transition whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button class="close-resume-btn hidden sm:flex rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition" aria-label="Close résumé">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume Body -->
+      <div class="overflow-y-auto p-6 text-sm text-slate-300 space-y-6">
+        
+        <!-- Contact Block -->
+        <div class="rounded-lg bg-slate-950/60 p-4 border border-slate-800 text-xs flex flex-wrap justify-between gap-3">
+          <div>
+            <div class="text-slate-400">Phone: <span class="text-slate-200">+91-8317086640 / +91-8004877065</span></div>
+            <div class="text-slate-400 mt-1">Email: <span class="text-slate-200">sushilsrivastav012@gmail.com</span></div>
+          </div>
+          <div>
+            <div class="text-slate-400">Location: <span class="text-slate-200">India · Available Immediately</span></div>
+            <div class="text-slate-400 mt-1">LinkedIn: <a href="https://linkedin.com/in/sushil-kumar-96b903195" target="_blank" class="text-teal-300 hover:underline">linkedin.com/in/sushil-kumar-96b903195</a></div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-teal-300 border-b border-slate-800 pb-1 mb-2">Professional Summary</h3>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Full Stack Developer with 7+ years of experience building production REST APIs and B2B SaaS platforms (Node.js, NestJS, Laravel, AWS, Docker, CI/CD), now focused on GenAI applications. Built a Python Retrieval-Augmented Generation (RAG) app with chunking, embeddings and vector search, and an AI mock interview platform with AI-generated questions, resume analysis and scoring. At WeAce, built the Individual Development Plan (IDP) report module extended with AI-generated reports, and collaborated on Nexa Coach, a chat-based AI coach. Daily user of Cursor AI for accelerated development. Available immediately.
+          </p>
+        </div>
+
+        <!-- Experience History -->
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-teal-300 border-b border-slate-800 pb-1 mb-3">Work History</h3>
+          
+          <!-- WeAce -->
+          <div class="mb-5">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+              <span class="font-bold text-slate-100 text-xs">BACKEND DEVELOPER &middot; WeAce</span>
+              <span class="font-mono text-[11px] text-teal-300 shrink-0">09/2022 — Present</span>
+            </div>
+            <div class="text-[11px] text-slate-400 italic mb-2">B2B coaching, mentoring, and corporate learning platform</div>
+            <ul class="text-xs list-disc list-outside pl-4 space-y-1.5 text-slate-300">
+              <li>Led the migration of core modules from a Laravel monolith to NestJS microservices, significantly improving API response times and throughput.</li>
+              <li>Engineered a calendar sync pipeline integrating Microsoft Graph API and Google Calendar API with timezone-aware slot handling and interval overlap detection.</li>
+              <li>Designed concurrency controls with ACID transactions and optimistic locking to handle parallel bookings reliably at scale.</li>
+              <li>Contributed to white-label, multi-tenant capabilities scoping corporate clients by corporate ID with custom domains, branding, and SMTP configs.</li>
+              <li>Implemented authentication via AWS Cognito (registration, OTP, password reset) and managed S3, CloudWatch, and EC2 instances.</li>
+              <li>Containerized services with Docker and set up Jenkins CI/CD pipelines, shipping in 2-week release cycles.</li>
+            </ul>
+          </div>
+
+          <!-- PrimeITZen -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+              <span class="font-bold text-slate-100 text-xs">PHP FULL-STACK DEVELOPER &middot; PrimeITZen Software Solutions</span>
+              <span class="font-mono text-[11px] text-slate-400 shrink-0">07/2019 — 09/2022</span>
+            </div>
+            <div class="text-[11px] text-slate-400 italic mb-2">Enterprise Web Applications, Healthcare EHR &amp; Database Architecture</div>
+            <ul class="text-xs list-disc list-outside pl-4 space-y-1.5 text-slate-300">
+              <li>Executed end-to-end development of business-critical applications in Laravel (2.3 years) and CodeIgniter (1 year).</li>
+              <li>Designed relational schemas and stored procedures in Microsoft SQL Server.</li>
+              <li>Created secure RESTful APIs to synchronize data with companion Android apps.</li>
+              <li>Integrated frontends with backend services using jQuery, AJAX, and strict server-side validation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Key Projects -->
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-teal-300 border-b border-slate-800 pb-1 mb-2">Key Projects</h3>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <span class="font-semibold text-slate-200">Chat with Your Own Document (RAG)</span> <span class="text-slate-500 font-mono text-[11px]">| Python, Embeddings, Vector Search, LLM</span>
+              <p class="text-slate-400">Built an end-to-end RAG pipeline with multi-page document ingestion, recursive chunking, embeddings, and vector similarity retrieval.</p>
+            </div>
+            <div>
+              <span class="font-semibold text-slate-200">AI Mock Interview and Learning Platform</span> <span class="text-slate-500 font-mono text-[11px]">| AI Question Bank, Resume Analysis, Scoring</span>
+              <p class="text-slate-400">Automated platform analyzing candidate resumes, compiling 30 custom questions per skill, and delivering live score evaluations.</p>
+            </div>
+            <div>
+              <span class="font-semibold text-slate-200">alibrary.in &amp; Aman Hospital EHR System</span> <span class="text-slate-500 font-mono text-[11px]">| Laravel, MySQL, CodeIgniter</span>
+              <p class="text-slate-400">Delivered multi-tenant publishing portals and electronic health record scheduling engines.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-teal-300 border-b border-slate-800 pb-1 mb-2">Education &amp; Credentials</h3>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-200 font-medium">Master of Computer Applications (MCA) &middot; AKTU</span>
+              <span class="font-mono text-slate-400">2019 (72%)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-200 font-medium">Bachelor of Arts (BA) &middot; CSJM University, Kanpur</span>
+              <span class="font-mono text-slate-400">2015</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resume Footer -->
+      <div class="shrink-0 border-t border-slate-800 px-6 py-3.5 flex justify-end">
+        <button class="close-resume-btn rounded px-4 py-2 text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: LIVE PLAYABLE 2D ARCADE GAME      -->
+  <!-- ========================================== -->
+  <div id="game-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md hidden" role="dialog" aria-modal="true" aria-labelledby="game-modal-title">
+    <div class="modal-content relative flex max-h-[95vh] w-full max-w-lg flex-col rounded-xl border border-teal-500/40 bg-slate-900 shadow-2xl overflow-hidden">
+      
+      <!-- Game Modal Header -->
+      <div class="shrink-0 flex items-center justify-between border-b border-slate-800 bg-slate-950/70 px-5 py-3">
+        <div>
+          <span class="text-[10px] font-mono text-teal-300 font-semibold uppercase tracking-wider">HTML5 Canvas &middot; Web Audio API &middot; Physics</span>
+          <h2 id="game-modal-title" class="text-base font-bold text-slate-100 flex items-center gap-2">
+            <span>🎮 CyberBlast 2D — Live Playable Arcade</span>
+          </h2>
+        </div>
+        <button class="close-game-btn rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition" aria-label="Close game">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Game HUD / Score Board -->
+      <div class="shrink-0 flex items-center justify-between bg-slate-950 px-6 py-2 border-b border-slate-800 font-mono text-xs">
+        <div>
+          <span class="text-slate-500 text-[10px]">SCORE</span>
+          <div id="game-score" class="text-teal-300 font-bold text-base">0</div>
+        </div>
+        <div>
+          <span class="text-slate-500 text-[10px]">STREAK</span>
+          <div id="game-combo" class="text-amber-400 font-bold text-base">x0</div>
+        </div>
+        <div>
+          <span class="text-slate-500 text-[10px]">BEST</span>
+          <div id="game-highscore" class="text-slate-300 font-bold text-base">0</div>
+        </div>
+        <div>
+          <span class="text-slate-500 text-[10px]">SHIELD</span>
+          <div id="game-lives" class="text-sm">❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <!-- Canvas Area -->
+      <div class="flex justify-center bg-slate-950 p-3 select-none">
+        <canvas id="arcade-canvas" width="400" height="480" class="rounded border border-slate-800 bg-[#090d16] max-w-full shadow-inner cursor-none touch-none"></canvas>
+      </div>
+
+      <!-- Mobile Touch Buttons for On-Screen Gameplay -->
+      <div class="shrink-0 flex sm:hidden items-center justify-between gap-3 px-4 py-2 bg-slate-950 border-t border-slate-800/80">
+        <button id="btn-touch-left" class="flex-1 py-2.5 rounded bg-slate-800/90 active:bg-teal-500/30 text-teal-300 border border-slate-700 font-mono text-xs font-bold select-none text-center flex items-center justify-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          <span>Left</span>
+        </button>
+        <button id="btn-touch-right" class="flex-1 py-2.5 rounded bg-slate-800/90 active:bg-teal-500/30 text-teal-300 border border-slate-700 font-mono text-xs font-bold select-none text-center flex items-center justify-center gap-1.5 shadow-sm">
+          <span>Right</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Game Controls Footer -->
+      <div class="shrink-0 flex items-center justify-between border-t border-slate-800 bg-slate-950/80 px-5 py-3 text-xs">
+        <span class="text-slate-400 font-mono text-[11px]">Controls: Move mouse / touch or use [A] [D] / &larr; &rarr;</span>
+        <div class="flex gap-2">
+          <button id="game-restart-btn" class="rounded px-3 py-1.5 font-mono text-xs font-semibold bg-teal-400/15 border border-teal-500/30 text-teal-300 hover:bg-teal-400/25 transition">
+            Restart
+          </button>
+          <button class="close-game-btn rounded px-3 py-1.5 font-mono text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            Exit
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js?v=2.8"></script>
+  <script src="assets/js/mini-game.js?v=2.8"></script>
+</body>
+</html>
