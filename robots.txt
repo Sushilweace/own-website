@@ -1,0 +1,6 @@
+# robots.txt for https://sushilkumar.tech
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sushilkumar.tech/sitemap.xml
