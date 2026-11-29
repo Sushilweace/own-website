@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initToast();
   initArchitectureTabs();
+  initLegalModal();
 });
 
 /* 1. Cursor Radial Glow Spotlight */
@@ -185,9 +186,10 @@ function initModals() {
   });
 
   const gameModal = document.getElementById('game-modal');
+  const legalModal = document.getElementById('legal-modal');
 
   // Close modals on clicking backdrop
-  [resumeModal, archModal, gameModal].forEach(modal => {
+  [resumeModal, archModal, gameModal, legalModal].forEach(modal => {
     if (!modal) return;
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -212,7 +214,67 @@ function initModals() {
         gameModal.classList.add('hidden');
         document.body.style.overflow = '';
       }
+      if (legalModal && !legalModal.classList.contains('hidden')) {
+        legalModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
     }
+  });
+}
+
+/* 3.1 Razorpay Legal & Compliance Modal */
+function initLegalModal() {
+  const legalModal = document.getElementById('legal-modal');
+  const openLegalBtns = document.querySelectorAll('.open-legal-btn');
+  const closeLegalBtns = document.querySelectorAll('.close-legal-btn');
+  const legalTabBtns = document.querySelectorAll('.legal-tab-btn');
+  const legalTabPanes = document.querySelectorAll('.legal-tab-pane');
+
+  if (!legalModal) return;
+
+  function switchLegalTab(tabId) {
+    legalTabBtns.forEach(btn => {
+      if (btn.getAttribute('data-legal') === tabId) {
+        btn.classList.add('border-teal-400', 'text-teal-300', 'font-semibold');
+        btn.classList.remove('border-transparent', 'text-slate-400');
+      } else {
+        btn.classList.remove('border-teal-400', 'text-teal-300', 'font-semibold');
+        btn.classList.add('border-transparent', 'text-slate-400');
+      }
+    });
+
+    legalTabPanes.forEach(pane => {
+      if (pane.id === tabId) {
+        pane.classList.remove('hidden');
+      } else {
+        pane.classList.add('hidden');
+      }
+    });
+  }
+
+  openLegalBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      legalModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      const targetTab = btn.getAttribute('data-legal-tab') || 'legal-terms';
+      switchLegalTab(targetTab);
+    });
+  });
+
+  closeLegalBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      legalModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  });
+
+  legalTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-legal');
+      if (tabId) switchLegalTab(tabId);
+    });
   });
 }
 
