@@ -241,7 +241,7 @@
       <!-- ========================================== -->
       <!-- LEFT COLUMN: Sticky Header, Nav & Socials  -->
       <!-- ========================================== -->
-      <header class="lg:sticky lg:top-16 lg:flex lg:max-h-[calc(100vh-4rem)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-12 lg:overflow-y-auto no-scrollbar">
+      <header class="lg:sticky lg:top-16 lg:flex lg:max-h-[calc(100vh-4rem)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-8 lg:overflow-y-auto no-scrollbar">
         <div>
           <!-- Status Badge -->
           <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-teal-500/20 bg-teal-950/40 text-xs font-mono text-teal-300">
@@ -262,7 +262,7 @@
 
           <!-- Desktop Navigation with signature indicator line -->
           <nav class="nav hidden lg:block" aria-label="In-page jump links">
-            <ul class="mt-14 w-max space-y-4">
+            <ul class="mt-7 w-max space-y-2.5">
               <li>
                 <a class="nav-link group flex items-center py-1" href="#banners">
                   <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
@@ -302,15 +302,52 @@
               <li>
                 <a class="nav-link group flex items-center py-1" href="#websites">
                   <span class="nav-indicator mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200"></span>
-                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Websites &amp; Subdomains</span>
+                  <span class="nav-text text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200">Websites &amp; Platforms</span>
                 </a>
               </li>
             </ul>
           </nav>
         </div>
 
+        <!-- Side Live Websites & Coming Soon Dock (Sticky on Desktop) -->
+        <div class="mt-6 max-w-sm rounded-xl border border-slate-800/90 bg-slate-950/75 p-3.5 backdrop-blur-sm">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+              Websites Status
+            </span>
+            <a href="#websites" class="text-[10px] font-mono text-teal-300 hover:underline">View All &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
+            <a href="https://sushilkumar.tech" target="_blank" rel="noreferrer" class="flex items-center justify-between gap-1 rounded bg-slate-900/90 px-2 py-1 border border-slate-800 hover:border-emerald-500/40 transition">
+              <span class="text-slate-200 truncate">Portfolio</span>
+              <span class="text-[9px] text-emerald-300 font-bold shrink-0">LIVE</span>
+            </a>
+            <a href="https://falcon.vpn.sushilkumar.tech" target="_blank" rel="noreferrer" class="flex items-center justify-between gap-1 rounded bg-slate-900/90 px-2 py-1 border border-slate-800 hover:border-emerald-500/40 transition">
+              <span class="text-slate-200 truncate">Falcon VPN</span>
+              <span class="text-[9px] text-emerald-300 font-bold shrink-0">LIVE</span>
+            </a>
+            <button class="open-game-btn flex items-center justify-between gap-1 rounded bg-slate-900/90 px-2 py-1 border border-slate-800 hover:border-violet-500/40 transition text-left cursor-pointer">
+              <span class="text-slate-200 truncate">BlockBlast 2D</span>
+              <span class="text-[9px] text-violet-300 font-bold shrink-0">LIVE</span>
+            </button>
+            <a href="#websites" class="flex items-center justify-between gap-1 rounded bg-slate-900/70 px-2 py-1 border border-amber-500/25 hover:border-amber-400/50 transition">
+              <span class="text-slate-300 truncate">2D Video Studio</span>
+              <span class="text-[9px] text-amber-300 font-bold shrink-0">SOON</span>
+            </a>
+            <a href="#websites" class="flex items-center justify-between gap-1 rounded bg-slate-900/70 px-2 py-1 border border-amber-500/25 hover:border-amber-400/50 transition">
+              <span class="text-slate-300 truncate">API Hub</span>
+              <span class="text-[9px] text-amber-300 font-bold shrink-0">SOON</span>
+            </a>
+            <a href="#websites" class="flex items-center justify-between gap-1 rounded bg-slate-900/70 px-2 py-1 border border-amber-500/25 hover:border-amber-400/50 transition">
+              <span class="text-slate-300 truncate">GenAI RAG</span>
+              <span class="text-[9px] text-amber-300 font-bold shrink-0">SOON</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Social Icons & Quick Action -->
-        <div class="mt-8 flex flex-col gap-4">
+        <div class="mt-5 flex flex-col gap-3">
           <div class="flex items-center gap-4 text-slate-400">
             <!-- LinkedIn -->
             <a href="https://linkedin.com/in/sushil-kumar-96b903195" target="_blank" rel="noreferrer" class="p-2 transition hover:text-teal-300" title="LinkedIn Profile" aria-label="LinkedIn Profile">
@@ -1079,18 +1116,26 @@
               </div>
             </div>
 
-            <!-- Card 3: 2D Video Studio -->
-            <div class="group relative rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition duration-300 hover:border-amber-400/50 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-amber-500/5 flex flex-col justify-between">
+            <!-- Card 3: 2D Video Studio (Coming Soon) -->
+            <div class="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-slate-900/60 p-5 transition duration-300 hover:border-amber-400/60 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-amber-500/5 flex flex-col justify-between">
+              <!-- Coming Soon Side Corner Banner -->
+              <div class="mb-3 -mx-5 -mt-5 px-4 py-1.5 bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-transparent border-b border-amber-500/30 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  🚧 Website Coming Soon
+                </span>
+                <span class="text-[10px] font-mono text-amber-200/70">Deploying</span>
+              </div>
+
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-950/80 text-amber-300 border border-amber-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    MEDIA ENGINE
+                    COMING SOON
                   </span>
                   <span class="text-[11px] font-mono text-slate-500">Web App</span>
                 </div>
                 <h3 class="text-base font-bold text-slate-100">
-                  <a href="https://github.com/Sushilweace/video-editor" target="_blank" rel="noreferrer" class="group-hover:text-amber-300 transition inline-flex items-center gap-1.5" title="Open 2D Video Studio Repository">
+                  <a href="https://github.com/Sushilweace/video-editor" target="_blank" rel="noreferrer" class="group-hover:text-amber-300 transition inline-flex items-center gap-1.5" title="2D Video Studio (Website Coming Soon — View Code)">
                     2D Video Studio
                     <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                   </a>
@@ -1105,27 +1150,40 @@
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
-                <a href="https://github.com/Sushilweace/video-editor" target="_blank" rel="noreferrer" class="text-xs font-mono font-medium text-amber-300 hover:underline flex items-center gap-1" title="Open 2D Video Studio Code">
-                  View Project &rarr;
-                </a>
-                <a href="https://github.com/Sushilweace/clipsmith" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-amber-300 transition">
-                  [ ClipSmith ]
-                </a>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[11px] font-mono font-semibold text-amber-300">
+                  ⏳ Live Site Coming Soon
+                </span>
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/Sushilweace/video-editor" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-amber-300 transition" title="Open 2D Video Studio Code">
+                    [ Code ]
+                  </a>
+                  <a href="https://github.com/Sushilweace/clipsmith" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-amber-300 transition">
+                    [ ClipSmith ]
+                  </a>
+                </div>
               </div>
             </div>
 
-            <!-- Card 4: WeAce Microservices & API -->
-            <div class="group relative rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition duration-300 hover:border-cyan-400/50 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-cyan-500/5 flex flex-col justify-between">
+            <!-- Card 4: Microservices API Hub (Coming Soon) -->
+            <div class="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-slate-900/60 p-5 transition duration-300 hover:border-cyan-400/60 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-cyan-500/5 flex flex-col justify-between">
+              <!-- Coming Soon Banner -->
+              <div class="mb-3 -mx-5 -mt-5 px-4 py-1.5 bg-gradient-to-r from-amber-500/20 via-cyan-500/10 to-transparent border-b border-amber-500/30 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  🚧 Website Coming Soon
+                </span>
+                <span class="text-[10px] font-mono text-amber-200/70">Staging</span>
+              </div>
+
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                    API GATEWAY
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-950/80 text-amber-300 border border-amber-500/30">
+                    COMING SOON
                   </span>
                   <span class="text-[11px] font-mono text-slate-500">Backend</span>
                 </div>
                 <h3 class="text-base font-bold text-slate-100">
-                  <a href="https://github.com/Sushilweace/session-booking" target="_blank" rel="noreferrer" class="group-hover:text-cyan-300 transition inline-flex items-center gap-1.5" title="Open Microservices & Session Booking Repository">
+                  <a href="https://github.com/Sushilweace/session-booking" target="_blank" rel="noreferrer" class="group-hover:text-cyan-300 transition inline-flex items-center gap-1.5" title="Microservices API Hub (Website Coming Soon — View Code)">
                     Microservices API Hub
                     <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                   </a>
@@ -1140,12 +1198,17 @@
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
-                <a href="https://github.com/Sushilweace/session-booking" target="_blank" rel="noreferrer" class="text-xs font-mono font-medium text-cyan-300 hover:underline flex items-center gap-1" title="Open Repository">
-                  View Project &rarr;
-                </a>
-                <button class="open-arch-btn text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition cursor-pointer" data-tab-target="tab-topology">
-                  [ Schema ]
-                </button>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[11px] font-mono font-semibold text-amber-300">
+                  ⏳ Live Site Coming Soon
+                </span>
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/Sushilweace/session-booking" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition" title="Open Repository">
+                    [ Code ]
+                  </a>
+                  <button class="open-arch-btn text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition cursor-pointer" data-tab-target="tab-topology">
+                    [ Schema ]
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1184,18 +1247,26 @@
               </div>
             </div>
 
-            <!-- Card 6: GenAI & RAG Platform -->
-            <div class="group relative rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition duration-300 hover:border-purple-400/50 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-purple-500/5 flex flex-col justify-between">
+            <!-- Card 6: GenAI & RAG Platform (Coming Soon) -->
+            <div class="group relative overflow-hidden rounded-xl border border-amber-500/30 bg-slate-900/60 p-5 transition duration-300 hover:border-purple-400/60 hover:bg-slate-800/40 hover:shadow-xl hover:shadow-purple-500/5 flex flex-col justify-between">
+              <!-- Coming Soon Banner -->
+              <div class="mb-3 -mx-5 -mt-5 px-4 py-1.5 bg-gradient-to-r from-amber-500/20 via-purple-500/15 to-transparent border-b border-amber-500/30 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  🚧 Website Coming Soon
+                </span>
+                <span class="text-[10px] font-mono text-amber-200/70">In Progress</span>
+              </div>
+
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-purple-950/80 text-purple-300 border border-purple-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                    GENAI / RAG
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-950/80 text-amber-300 border border-amber-500/30">
+                    COMING SOON
                   </span>
                   <span class="text-[11px] font-mono text-slate-500">AI Suite</span>
                 </div>
                 <h3 class="text-base font-bold text-slate-100">
-                  <a href="https://github.com/Sushilweace/docs-chat" target="_blank" rel="noreferrer" class="group-hover:text-purple-300 transition inline-flex items-center gap-1.5" title="Open GenAI Docs-Chat Repository">
+                  <a href="https://github.com/Sushilweace/docs-chat" target="_blank" rel="noreferrer" class="group-hover:text-purple-300 transition inline-flex items-center gap-1.5" title="GenAI & RAG Platform (Website Coming Soon — View Code)">
                     GenAI &amp; RAG Platform
                     <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                   </a>
@@ -1210,12 +1281,17 @@
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
-                <a href="https://github.com/Sushilweace/docs-chat" target="_blank" rel="noreferrer" class="text-xs font-mono font-medium text-purple-300 hover:underline flex items-center gap-1" title="Open Docs Chat Repository">
-                  View Docs Chat &rarr;
-                </a>
-                <a href="https://github.com/Sushilweace/resume-ai-bassed-interview" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-purple-300 transition">
-                  [ AI Interview ]
-                </a>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[11px] font-mono font-semibold text-amber-300">
+                  ⏳ Live Site Coming Soon
+                </span>
+                <div class="flex items-center gap-2">
+                  <a href="https://github.com/Sushilweace/docs-chat" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-purple-300 transition" title="Open Docs Chat Repository">
+                    [ Docs Chat ]
+                  </a>
+                  <a href="https://github.com/Sushilweace/resume-ai-bassed-interview" target="_blank" rel="noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-purple-300 transition">
+                    [ AI Interview ]
+                  </a>
+                </div>
               </div>
             </div>
 
